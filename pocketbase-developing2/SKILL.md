@@ -1,6 +1,6 @@
 ---
 name: pocketbase-developing2
-description: PocketBase development toolkit for project initialization, server management, migration creation, and schema iteration. Use when: (1) bootstrapping a new PocketBase project, (2) starting or stopping the dev server, (3) creating migration files, (4) writing JS hooks, or (5) looking up PocketBase Go/JS API docs.
+description: PocketBase development toolkit for project initialization, server management, migration creation, and schema iteration. Use when — (1) bootstrapping a new PocketBase project, (2) starting or stopping the dev server, (3) creating migration files, (4) writing JS hooks, or (5) looking up PocketBase Go/JS API docs.
 ---
 
 # PocketBase
@@ -16,6 +16,7 @@ Covers project setup, dev server operations, migration creation, and JS hook aut
 Before writing any PocketBase code or migrations, read the relevant doc files from this skill.
 
 See [llms-full.txt](llms-full.txt) for the full index of all 50 PocketBase documentation files. Files are in `references/pocketbase-docs/` — read them as needed. Key prefixes:
+
 - `go-*` — Go SDK (hooks, routing, records, migrations, etc.)
 - `js-*` — JS hooks and migrations
 - `api-*` — REST API endpoints
@@ -50,13 +51,13 @@ Expected: PocketBase starts, superuser created (from the migration), admin dashb
 
 Always run from the project root using `go -C pb`. Never `cd` into `pb/`.
 
-| Goal                      | Command                                                              |
-| ------------------------- | -------------------------------------------------------------------- |
-| Start dev server          | `./devpb`                                                            |
-| Start with alternate env  | `./devpb --env=staging`                                              |
-| Wipe data and restart     | `rm -rf pb/pb_data && ./devpb`                                       |
-| Create superuser manually | `go -C pb run . superuser upsert <email> <password>`                 |
-| Build binary              | `bash scripts/build.sh`                                              |
+| Goal                      | Command                                              |
+| ------------------------- | ---------------------------------------------------- |
+| Start dev server          | `./devpb`                                            |
+| Start with alternate env  | `./devpb --env=staging`                              |
+| Wipe data and restart     | `rm -rf pb/pb_data && ./devpb`                       |
+| Create superuser manually | `go -C pb run . superuser upsert <email> <password>` |
+| Build binary              | `bash scripts/build.sh`                              |
 
 **Automigrate**: When running via `go run`, automigrate is enabled — schema changes in the admin dashboard auto-generate JS migration files in `pb/pb_migrations/`. Commit these files.
 
@@ -76,14 +77,18 @@ Migrations run in filename order on server start. The `--reset` pattern (wipe + 
 See [references/pocketbase-docs/js-migrations.md](references/pocketbase-docs/js-migrations.md) for the full JS migration API.
 
 **Migration structure:**
+
 ```javascript
 /// <reference path="../pb_data/types.d.ts" />
 
-migrate((app) => {
+migrate(
+  (app) => {
     // UP: apply changes
-}, (app) => {
+  },
+  (app) => {
     // DOWN: revert changes
-})
+  },
+)
 ```
 
 **Field types**: `text`, `number`, `bool`, `email`, `url`, `date`, `autodate`, `select`, `file`, `relation`, `json`, `editor`, `password`, `geopoint`

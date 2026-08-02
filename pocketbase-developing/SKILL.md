@@ -1,6 +1,6 @@
 ---
 name: pocketbase-developing
-description: Complete PocketBase development toolkit for project initialization, dev server management, migration generation, schema inspection, and migration validation. Use when: (1) bootstrapping a new PocketBase project, (2) starting or stopping the dev server, (3) resetting the database, (4) creating migration files, (5) inspecting current schema, or (6) validating migrations.
+description: Complete PocketBase development toolkit for project initialization, dev server management, migration generation, schema inspection, and migration validation. Use when — (1) bootstrapping a new PocketBase project, (2) starting or stopping the dev server, (3) resetting the database, (4) creating migration files, (5) inspecting current schema, or (6) validating migrations.
 ---
 
 # PocketBase
@@ -85,21 +85,21 @@ All commands source `pb/.env` for `PB_PORT`, `PB_ADMIN_EMAIL`, and `PB_ADMIN_PAS
 
 ### Utilities
 
-| Command   | Description                                                                                           |
-| --------- | ----------------------------------------------------------------------------------------------------- |
+| Command   | Description                                                                                              |
+| --------- | -------------------------------------------------------------------------------------------------------- |
 | `install` | Copy this script to `scripts/pbdev.sh` in the current project root (creates folder, overwrites existing) |
-| `--help`  | Show help message with all commands and examples                                                      |
+| `--help`  | Show help message with all commands and examples                                                         |
 
 ## Iteration Workflow
 
-| Action                       | Procedure                                                   |
-| ---------------------------- | ----------------------------------------------------------- |
+| Action                       | Procedure                                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
 | Initialize or update Go deps | Run `bash <this-skill-dir>/scripts/pbdev.sh init` (pass module name on first run)         |
 | Start server (foreground)    | Run `bash <this-skill-dir>/scripts/pbdev.sh start`                                        |
 | Start server (background)    | Run `bash <this-skill-dir>/scripts/pbdev.sh start --background`                           |
 | Wipe DB and restart          | Run `bash <this-skill-dir>/scripts/pbdev.sh start --reset` (add `--background` if needed) |
 | Stop server                  | Run `bash <this-skill-dir>/scripts/pbdev.sh stop` (or `Ctrl+C` if running in foreground)  |
-| View background server logs  | `tail -f pb/server.log` or `cat pb/server.log`              |
+| View background server logs  | `tail -f pb/server.log` or `cat pb/server.log`                                            |
 
 ### Schema Change Loop
 
